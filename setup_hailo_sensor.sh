@@ -32,20 +32,9 @@ get_hailo_architecture() {
     fi
 }
 
-# Detect architecture and set default project name
-DETECTED_ARCH=$(get_hailo_architecture)
-case "$DETECTED_ARCH" in
-    "hailo15l")
-        DEFAULT_PROJECT_NAME="hailo15l"
-        ;;
-    "hailo15h")
-        DEFAULT_PROJECT_NAME="hailo15h"
-        ;;
-    *)
-        DEFAULT_PROJECT_NAME="hailo15h"  # fallback to hailo15h
-        echo "Warning: Could not detect Hailo architecture, defaulting to hailo15h"
-        ;;
-esac
+# Hailo15H-only project
+DETECTED_ARCH="hailo15h"
+DEFAULT_PROJECT_NAME="hailo15h"
 
 # Default lens name
 LENS_NAME="theia_sl410m"
