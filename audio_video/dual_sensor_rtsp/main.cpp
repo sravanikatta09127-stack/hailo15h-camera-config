@@ -1,23 +1,22 @@
-// general includes
+
 #include <fstream>
 #include <iostream>
 #include <tl/expected.hpp>
 #include <cxxopts/cxxopts.hpp>
 
-// medialibrary includes
+
 #include "hailo_analytics/pipeline/core/pipeline_builder.hpp"
 #include "media_library/signal_utils.hpp"
 
-// infra includes
+
 #include "hailo_analytics/analytics/vision.hpp"
 #include "hailo_analytics/logger/hailo_analytics_logger.hpp"
 
-// embedded RTSP server
 #include <thread>
 #include <gst/gst.h>
 #include <gst/rtsp-server/rtsp-server.h>
 
-// defines
+
 #define APP_NAME "dual_sensor_app"
 #define HOST_IP "127.0.0.1"
 #define NO_PROFILE_SELECTED ""
@@ -165,14 +164,7 @@ std::string read_string_from_file(const char *file_path)
     return file_string;
 }
 
-/**
- * @brief Configure the frontend and encoders for the application.
- *
- * This function initializes the frontend and sets up encoders for each output stream
- * from the frontend. It reads configuration files to properly configure the components.
- *
- * @param app_resources Shared pointer to the application's resources.
- */
+
 void configure_media_library(std::shared_ptr<AppResources> app_resources)
 {
     for (int i = 0; i < AppResources::NUM_SENSORS; ++i)
@@ -199,19 +191,10 @@ void configure_media_library(std::shared_ptr<AppResources> app_resources)
     }
 }
 
-/**
- * @brief Create and configure the application's processing pipeline.
- *
- * This function sets up the application's processing pipeline by creating various stages
- * and subscribing them to each other to form a complete pipeline. Each stage is initialized
- * with specific parameters and then added to the pipeline. The stages are also interconnected
- * by subscribing them to ensure data flows correctly between them.
- *
- * @param app_resources Shared pointer to the application's resources, which includes the pipeline object.
- */
+
 void create_pipeline(std::shared_ptr<AppResources> app_resources)
 {
-    // Application Pipeline Builder
+    //  Pipeline Builde
     hailo_analytics::pipeline::PipelineBuilder pip_builder;
 
     for (int i = 0; i < AppResources::NUM_SENSORS; ++i)
@@ -250,17 +233,9 @@ void create_pipeline(std::shared_ptr<AppResources> app_resources)
     app_resources->pipeline = pip_builder.build(APP_NAME, true);
 }
 
-/**
- * @brief Main function to initialize and run the application.
- *
- * This function sets up the application resources, registers a signal handler for SIGINT,
- * parses user arguments, configures the frontend and encoders, creates the pipeline,
- * subscribes elements, starts the pipeline, waits for a specified timeout, and then stops the pipeline.
- *
- * @param argc Number of command-line arguments.
- * @param argv Array of command-line arguments.
- * @return int Exit status of the application.
- */
+
+ 
+ 
 // ============================================================================
 // Embedded RTSP server (Pattern B)
 // Serves the localhost UDP streams the app produces as RTSP mounts.
